@@ -33,7 +33,7 @@ function Login({ onLogin }) {
           return;
         }
         setError(err.message);
-      } catch (e) {
+      } catch {
         setError(err.message);
       }
     } finally { setLoading(false); }

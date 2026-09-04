@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import fortunerImage from "../fortuner.jpeg";
+import keysTransferringImage from "../keysTransferring.jpeg";
 import cretaImage from "../creta.jpg";
 import swiftImage from "../swift.jpeg";
 import cityImage from "../honda city.jpeg";
@@ -92,8 +93,7 @@ const CARS_DATA = [
 
 function Home() {
   const [cars, setCars] = useState(null);
-  const [error, setError] = useState("");
-  const noCarsAvailable = Array.isArray(cars) && cars.length === 0 && !error;
+  const noCarsAvailable = Array.isArray(cars) && cars.length === 0;
 
   useEffect(() => {
     // Simulate a small delay for better UX
@@ -131,7 +131,7 @@ function Home() {
           </div>
 
           <div className="hero-media">
-            <img src={fortunerImage} alt="Toyota Fortuner available for booking" />
+            <img src={keysTransferringImage} alt="Keys being handed over for a car booking" />
           </div>
         </div>
       </section>
@@ -142,9 +142,9 @@ function Home() {
           <h2>Cars you can book today</h2>
         </div>
 
-      {(error || noCarsAvailable) && (
+      {noCarsAvailable && (
         <div className="alert alert-warning soft-alert" role="alert">
-          {error || "No cars available right now."}
+          No cars available right now.
         </div>
       )}
 
@@ -202,7 +202,7 @@ function Home() {
             </div>
           ))}
         </div>
-      ) : noCarsAvailable || error ? null : (
+      ) : noCarsAvailable ? null : (
         <div className="car-card loading-card">
           <h3>Finding available cars</h3>
           <p className="muted-text">Give us a moment while we bring in the latest details.</p>

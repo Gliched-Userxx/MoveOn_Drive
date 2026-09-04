@@ -34,7 +34,7 @@ function Register({ onRegister }) {
         onRegister(loginData.user);
         navigate("/");
         return;
-      } catch (err) {
+      } catch {
         // Backend failed (502 etc.) — fall back to localStorage-based auth
         const existing = findLocalUser(payload.email, payload.password) || findLocalUser(payload.phone, payload.password);
         if (existing) {

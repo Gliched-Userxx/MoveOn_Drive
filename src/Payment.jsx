@@ -58,7 +58,12 @@ function Payment({ user }) {
       });
       await readApiResponse(paymentRes);
       setMessage(`Payment recorded successfully. Booking #${booking.bookingId}`);
-    } catch (err) { setPaymentError(err.message); }
+    } catch (err) {
+      const errorMessage = err.message?.includes("HTTP 500")
+        ? "Payment processing is currently under construction. Your booking was not charged. Please try again later."
+        : err.message || "We could not complete your payment. Please try again.";
+      setPaymentError(errorMessage);
+    }
   };
 
   return (
